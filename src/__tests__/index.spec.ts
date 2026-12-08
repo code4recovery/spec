@@ -16,6 +16,7 @@ describe("isMeetingType", () => {
   it("should return true for supported language", () => {
     expect(isSupportedLanguage("en")).toBe(true);
     expect(isSupportedLanguage("de")).toBe(true);
+    expect(isSupportedLanguage("lv")).toBe(true);
   });
 
   it("should return false for unsupported language", () => {
@@ -24,6 +25,6 @@ describe("isMeetingType", () => {
 
   it("should return supported languages", () => {
     const enTypes = getTypesForLanguage("en");
-    expect(Object.keys(enTypes)).toHaveLength(87);
+    expect(Object.keys(enTypes)).toHaveLength(88);
   });
 });

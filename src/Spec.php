@@ -10,6 +10,7 @@ class Spec
         'es' => 'Español',
         'fr' => 'Français',
         'ja' => '日本語',
+        'lv' => 'Latviešu',
         'nl' => 'Nederlands',
         'pt' => 'Português',
         'sk' => 'Slovenčina',
