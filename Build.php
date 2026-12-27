@@ -13,6 +13,8 @@
 
 namespace Code4Recovery;
 
+require_once __DIR__ . '/src/Spec.php';
+
 class Build
 {
     /**
@@ -46,22 +48,10 @@ class Build
     private string $readmeFile = './README.md';
 
     /**
-     * Languages used in the types table
+     * Languages used in the types table (defined in src/Spec.php)
      * @var array
      */
-    private array $languages = [
-        'de' => 'Deutsch',
-        'en' => 'English',
-        'es' => 'Español',
-        'fr' => 'Français',
-        'ja' => '日本語',
-        'lv' => 'Latviešu',
-        'nl' => 'Nederlands',
-        'pt' => 'Português',
-        'sk' => 'Slovenčina',
-        'sv' => 'Svenska',
-        'th' => 'ไทย',
-    ];
+    private array $languages;
 
     /**
      * Constructor.
@@ -71,6 +61,7 @@ class Build
      */
     public function __construct()
     {
+        $this->languages = Spec::getLanguages();
         foreach ($this->tables as $table) {
             $this->writeReadme($table);
         }
