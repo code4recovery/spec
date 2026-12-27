@@ -267,6 +267,20 @@ return (object) array(
      'sv' => 'Barnvänligt',
      'th' => 'ยินดีต้อนรับเด็ก',
   ),
+   'CMN' => 
+  (object) array(
+     'de' => 'Chinesisch (Mandarin)',
+     'en' => 'Chinese (Mandarin)',
+     'es' => 'Chino (Mandarín)',
+     'fr' => 'Chinois (Mandarin)',
+     'ja' => '中国語（北京語）',
+     'lv' => 'Ķīniešu valodā (mandarīnu)',
+     'nl' => 'Chinees (Mandarijn)',
+     'pt' => 'Chinês (Mandarim)',
+     'sk' => 'Čínske (mandarínčina)',
+     'sv' => 'Kinesiska (Mandarin)',
+     'th' => 'จีน (แมนดาริน)',
+  ),
    'D' => 
   (object) array(
      'de' => 'Diskussion',
@@ -1232,5 +1246,19 @@ return (object) array(
      'sk' => 'Mladí ľudia',
      'sv' => 'Young People',
      'th' => 'เยาวชน',
+  ),
+   'YUE' => 
+  (object) array(
+     'de' => 'Chinesisch (Kantonesisch)',
+     'en' => 'Chinese (Cantonese)',
+     'es' => 'Chino (Cantonés)',
+     'fr' => 'Chinois (Cantonais)',
+     'ja' => '中国語（広東語）',
+     'lv' => 'Ķīniešu valodā (kantoniešu)',
+     'nl' => 'Chinees (Kantonees)',
+     'pt' => 'Chinês (Cantonês)',
+     'sk' => 'Čínske (kantončina)',
+     'sv' => 'Kinesiska (Kantonesiska)',
+     'th' => 'จีน (กวางตุ้ง)',
   ),
 );

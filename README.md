@@ -132,7 +132,7 @@ Online meetings may have an approximate address (for example `Chicago, IL, USA`)
 
 #### `region`
 
-Region is an optional string that represents a geographical subset of meeting locations. Usually this is a neighborhood or city. District numbers are discouraged because they require special program knowledge to be understood. This is ignored by the Meeting Guide importer but helpful for TSML UI.
+Region is an optional string that represents a geographical subset of meeting locations. Usually this is a neighborhood or city. District numbers are discouraged because they require special program knowledge to be understood. The Meeting Guide importer may use this to choose the city name displayed for a location, and TSML UI uses it to filter meetings.
 
 #### `sub_region`
 
@@ -210,7 +210,7 @@ Updated is an optional UTC timestamp in the format `YYYY-MM-DD HH:MM:SS` and ind
 
 #### `group`
 
-Group is an optional string representing the name of the group providing the meeting. Groups can hold meetings in multiple locations. This is ignored by the Meeting Guide importer but is used by TSML UI.
+Group is an optional string representing the name of the group providing the meeting. Groups can hold meetings in multiple locations. This is used by both the Meeting Guide importer and TSML UI.
 
 #### `group_id`
 
@@ -218,7 +218,7 @@ Group ID is an optional string that identifies the group providing the meeting. 
 
 #### `group_notes`
 
-Group Notes is an optional long text field. Line breaks are ok, but HTML will be stripped. This is ignored by the Meeting Guide importer but is used by TSML UI. When importing, the 12 Step Meeting List plugin will apply this value to all meetings that share the same group name.
+Group Notes is an optional long text field. Line breaks are ok, but HTML will be stripped. This is used by both the Meeting Guide importer and TSML UI. When importing, the 12 Step Meeting List plugin will apply this value to all meetings that share the same group name.
 
 No HTML or other formatting should go in this field. It is plain text.
 
@@ -411,6 +411,7 @@ Also when adding a custom type, it's wise to stay away from any [ISO 639 languag
 |`C`|Geschlossen|Closed|Cerrada|Fermé|クローズド|Slēgta sapulce|Gesloten|Fechada|Uzatvorené|Slutet|ปิด|
 |`CAN`|Kerzenlicht|Candlelight|Luz de una vela|À la chandelle|キャンドル|Sveču gaismā|Candlelight|Luz de Velas|Sviečky|Tända Ljus|แสงเทียน|
 |`CF`|Kinderfreundlich|Child-Friendly|Niño amigable|Enfants acceptés|お子さま歓迎|Bērniem draudzīga|Kindvriendelijk|Amigável para Crianças|Priateľský k deťom|Barnvänligt|ยินดีต้อนรับเด็ก|
+|`CMN`|Chinesisch (Mandarin)|Chinese (Mandarin)|Chino (Mandarín)|Chinois (Mandarin)|中国語（北京語）|Ķīniešu valodā (mandarīnu)|Chinees (Mandarijn)|Chinês (Mandarim)|Čínske (mandarínčina)|Kinesiska (Mandarin)|จีน (แมนดาริน)|
 |`D`|Diskussion|Discussion|Discusión|Discussion|ディスカッション|Diskusija|Discussie|Discussão|Diskusia|Diskussion|การแบ่งปัน|
 |`DA`|Dänisch|Danish|Danés|Danois|デンマーク語|Dāņu valodā|Deens|Dinamarquês|Dánsky|Danska|เดนมาร์ก|
 |`DB`|Digitaler Sammelbeutel|Digital Basket|Canasta digital|Panier numérique|電子献金|Elektroniskie ziedojumi|Digitale mand|Cesto Digital|Digitálny košík|Digital Korg|บริจาคออนไลน์|
@@ -480,6 +481,7 @@ Also when adding a custom type, it's wise to stay away from any [ISO 639 languag
 |`XB`|Rollstuhlgerechte Toilette|Wheelchair-Accessible Bathroom|Baño accesible para sillas de ruedas|Toilettes accessibles aux fauteuils roulants|車いす使用者用トイレ|Ratiņkrēslu lietotājiem pieejama tualete|Rolstoeltoegankelijke badkamer|WC com Acesso a Cadeiras de Rodas|Bezbariérová kúpeľňa|Handikappanpassad WC|ห้องน้ำสำหรับผู้ใช้รถเข็น|
 |`XT`|Querverweise erlaubt|Cross Talk Permitted|Se permite opinar|Conversation croisée permise|クロストーク可能|Atļauts komentēt citu dalībnieku teikto|Cross-sharen toegestaan|Partilhas Cruzadas Permitidas|Cross Talk povolený|Kommentarer Tilltåtna|โต้ตอบได้|
 |`Y`|Junge Menschen|Young People|Gente joven|Jeunes|ヤング|Jauniešiem|Jongeren|Jovens|Mladí ľudia|Young People|เยาวชน|
+|`YUE`|Chinesisch (Kantonesisch)|Chinese (Cantonese)|Chino (Cantonés)|Chinois (Cantonais)|中国語（広東語）|Ķīniešu valodā (kantoniešu)|Chinees (Kantonees)|Chinês (Cantonês)|Čínske (kantončina)|Kinesiska (Kantonesiska)|จีน (กวางตุ้ง)|
 <!-- End Types -->
 
 ## Proposed New Types
