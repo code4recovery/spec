@@ -385,7 +385,7 @@ This API is for weekly recovery meetings. We recommend using another method (sep
 The codes below are only used for transmitting meeting data. App users will only see the full definitions.
 
 The codes below should be considered 'reserved.' In your implementation, it's ok to alter the description (for example
-"Topic Discussion" rather than "Discussion") so long as the intent is the same. For example, "Child Care Available" is a common substitute for "Babysitting Available." It's also ok to add types, they will be ignored by the importer, but be careful not to use any existing or proposed codes.
+"Topic Discussion" rather than "Discussion") so long as the intent is the same. For example, "Child Care Available" is a common substitute for "Babysitting Available." It's also ok to add types, they will be ignored by the importer, but be careful not to use any existing codes.
 
 Also when adding a custom type, it's wise to stay away from any [ISO 639 language codes](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes), since these could be added in the future.
 
@@ -481,30 +481,6 @@ Also when adding a custom type, it's wise to stay away from any [ISO 639 languag
 |`XT`|Querverweise erlaubt|Cross Talk Permitted|Se permite opinar|Conversation croisée permise|クロストーク可能|Atļauts komentēt citu dalībnieku teikto|Cross-sharen toegestaan|Partilhas Cruzadas Permitidas|Cross Talk povolený|Kommentarer Tilltåtna|โต้ตอบได้|
 |`Y`|Junge Menschen|Young People|Gente joven|Jeunes|ヤング|Jauniešiem|Jongeren|Jovens|Mladí ľudia|Young People|เยาวชน|
 <!-- End Types -->
-
-## Proposed New Types
-
-The following types are proposed for future use. They are not currently in use in the app.
-
-<!-- Proposed Types -->
-|Code|Deutsch|English|Español|Français|日本語|Latviešu|Nederlands|Português|Slovenčina|Svenska|ไทย|
-|---|---|---|---|---|---|---|---|---|---|---|---|
-|`BV-I`|Blind / Sehbehindert|Blind / Visually Impaired|Ciego / Discapacidad Visual|Aveugle / Malvoyant|視覚障害者|Neredzīgiem un vājredzīgiem cilvēkiem|Blind / Visueel gehandicapt|Cego / Deficiência Visual|Nevidiaci / Zrakovo postihnutí|Blind / Synskadad|คนตาบอด / ผู้มีปัญหาด้านการมองเห็น|
-|`D-HOH`|Gehörlos / Schwerhörig|Deaf / Hard of Hearing|Sordo / Duro de Oído|Sourd / Malentendant|聴覚障害者|Nedzirdīgiem un vājdzirdīgiem cilvēkiem|Doof / Hardhoren|Surdo / Duro de Ouvido|Nepočujúci / Nedoslýchaví|Döv / Hörselskadad|คนหูหนวก / หูตึง|
-|`LO-I`|Einzelgänger / Isolationisten|Loners / Isolationists|Solitarios / Aislacionistas|Solitaires / Isolationnistes|孤独 / 孤立主義者|Vientuļniekiem un cilvēkiem izolācijā|Eenlingen / Isolationisten|Solitários / Isolacionistas|Samotári / Izolacionisti|Ensamvargar / Isolationister|คนชอบอยู่คนเดียว / คนที่ชอบแยกตัว|
-|`QSL`|Quebec-Gebärdensprache|Quebec Sign Language|Lengua de Señas de Quebec|Langue des Signes Québécoise|ケベック手話|Kvebekas zīmju valodā|Quebec -gebarentaal|Língua Gesual Quebec|Quebecký posunkový jazyk|Quebecskt Teckenspråk|ภาษามือควิเบก|
-|`RSL`|Russische Gebärdensprache|Russian Sign Language|Lengua de Señas Rusa|Langue des Signes Russe|ロシア手話|Krievu zīmju valodā|Russische gebarentaal|Língua Gestual Russa|Ruský posunkový jazyk|Ryskt Teckenspråk|ภาษามือรัสเซีย|
-<!-- End Proposed Types -->
-
-## Proposed Changed Types
-
-The following types being considered for a name change.
-
-<!-- Proposed Changed Types -->
-|Code|Deutsch|English|Español|Français|日本語|Latviešu|Nederlands|Português|Slovenčina|Svenska|ไทย|
-|---|---|---|---|---|---|---|---|---|---|---|---|
-|`LGBTQ`|LGBTQIAA+|LGBTQIAA+|LGBTQIAA+|LGBTQIAA+|LGBTQIAA+|LGBTQIAA+|LGBTQIAA+|LGBTQIAA+|LGBTQIAA+|HBTQIAA+|LGBTQIAA+|
-<!-- End Proposed Changed Types -->
 
 ## Sharing Your Data
 
