@@ -40,7 +40,7 @@ class Spec
      */
     public static function getAllTypes(): object
     {
-        $types = include 'types.php';
+        $types = include __DIR__ . '/types.php';
         return $types;
     }
 

@@ -1,6 +1,6 @@
 # Meeting Guide API
 
-The goal of the Meeting Guide API is help sync information about AA meetings. It was developed for the [Meeting Guide app](https://www.aa.org/meeting-guide-app), but it is non-proprietary and other systems are encouraged to make use of it.
+The goal of the Meeting Guide API is to help sync information about AA meetings. It was developed for the [Meeting Guide app](https://www.aa.org/meeting-guide-app), but it is non-proprietary and other systems are encouraged to make use of it.
 
 If you have feedback, please put an issue on this repository.
 
@@ -50,7 +50,7 @@ The JSON file is expected to contain a simple array of meetings. [Here is an exa
 		"entity_url": "https://district123.org",
 		"feedback_emails": [
 			"meetingupdates@district123.org"
-		],
+		]
 	},
 	...
 ]
@@ -78,7 +78,7 @@ Name is a required string. It should be the meeting name, where possible. Some a
 
 Slug is required, and must be unique to your data set. It should preferably be a string, but integer IDs are fine too. This is the primary key for the meeting, and is used to identify the meeting in the app, and to form bookmark URLs. It should be URL-safe, and not contain spaces or special characters. It should be 64 characters max, but ideally shorter. Usually it is a representation of the meeting name. When a name belongs to several meetings, a number can be used to disambiguate, for example `sunday-serenity-7`.
 
-When using a Google Sheet, this field is should be called `ID`.
+When using a Google Sheet, this field should be called `ID`.
 
 ### Time Fields
 
@@ -200,7 +200,7 @@ Latitude and Longitude are optional numeric values indicating the geoposition of
 
 #### `approximate`
 
-Approxmiate is an optional stringified boolean value, that, when present, indicates whether the address is an approximate location (`"yes"`) or a specific point on a map such as a street address (`"no"`). This is ignored by the Meeting Guide importer but is used by TSML UI when `latitude` and `longitude` are not present.
+Approximate is an optional stringified boolean value, that, when present, indicates whether the address is an approximate location (`"yes"`) or a specific point on a map such as a street address (`"no"`). This is ignored by the Meeting Guide importer but is used by TSML UI when `latitude` and `longitude` are not present.
 
 #### `updated`
 
@@ -274,9 +274,9 @@ Entity Logo is the URL of the logo of the service entity responsible for the lis
 
 Entity Phone is the phone number of the service entity responsible for the listing. Should be in the format `+1-123-456-7890` and start with country code for international dialing.
 
-#### `entity_website_url`
+#### `entity_url`
 
-Entity Website URL is the website homepage of the service entity responsible for the listing. This should begin with `https://`.
+Entity URL is the website homepage of the service entity responsible for the listing. This should begin with `https://`.
 
 ### Contact Fields
 
@@ -330,7 +330,7 @@ Meeting Guide has far too many meetings in its database to expose them all to in
 
 Use approximate locations for these meetings. `formatted_address` is the most flexible field for this, and values can be things like: `Wicker Park, Chicago, IL, USA` (neighborhood), `Chicago, IL, USA` (city), or `Illinois, USA` (state). It's also fine to use `country`, `city`, and `state` fields atomically.
 
-These locations should standardized (can you find it with Google Maps?), and imply the time zone. For this reason, don't use a broad geographic area like `United States` that spans multiple time zones.
+These locations should be standardized (can you find it with Google Maps?), and imply the time zone. For this reason, don't use a broad geographic area like `United States` that spans multiple time zones.
 
 ### Why can't we have HTML in meeting notes?
 
@@ -347,7 +347,7 @@ The codes below are only used for transmitting meeting data. App users will only
 The codes below should be considered 'reserved.' In your implementation, it's ok to alter the description (for example
 "Topic Discussion" rather than "Discussion") so long as the intent is the same. For example, "Child Care Available" is a common substitute for "Babysitting Available." It's also ok to add types, they will be ignored by the importer, but be careful not to use any existing or proposed codes.
 
-Also when adding a custom type, it's wise to stay away from any [ISO 369 language codes](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes), since these could be added in the future.
+Also when adding a custom type, it's wise to stay away from any [ISO 639 language codes](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes), since these could be added in the future.
 
 <!-- Types -->
 |Code|Deutsch|English|Español|Français|日本語|Latviešu|Nederlands|Português|Slovenčina|Svenska|ไทย|
@@ -438,7 +438,7 @@ Also when adding a custom type, it's wise to stay away from any [ISO 369 languag
 |`W`|Frauen|Women|Mujeres|Femmes|女性|Sievietēm|Vrouwen|Mulheres|Ženy|Kvinnomöte|ผู้หญิง|
 |`X`|Rollstuhlgerecht|Wheelchair Access|Acceso en silla de ruedas|Accès aux fauteuils roulants|車いすアクセス|Pieejama ratiņkrēslu lietotājiem|Toegankelijk voor rolstoelgebruikers|Acesso a Cadeiras de Rodas|Prístup pre vozíčkarov|Handikappanpassat|รองรับรถเข็น|
 |`XB`|Rollstuhlgerechte Toilette|Wheelchair-Accessible Bathroom|Baño accesible para sillas de ruedas|Toilettes accessibles aux fauteuils roulants|車いす使用者用トイレ|Ratiņkrēslu lietotājiem pieejama tualete|Rolstoeltoegankelijke badkamer|WC com Acesso a Cadeiras de Rodas|Bezbariérová kúpeľňa|Handikappanpassad WC|ห้องน้ำสำหรับผู้ใช้รถเข็น|
-|`XT`|Querverweise erlaubt|Cross Talk Permitted|Se permite opinar|Conversation croisée permise|クロストーク可能|Atļauts komentēt citu dalībnieku teikto|Cross-sharen toegestaan|Prtilhas Cruzadas Permitidas|Cross Talk povolený|Kommentarer Tilltåtna|โต้ตอบได้|
+|`XT`|Querverweise erlaubt|Cross Talk Permitted|Se permite opinar|Conversation croisée permise|クロストーク可能|Atļauts komentēt citu dalībnieku teikto|Cross-sharen toegestaan|Partilhas Cruzadas Permitidas|Cross Talk povolený|Kommentarer Tilltåtna|โต้ตอบได้|
 |`Y`|Junge Menschen|Young People|Gente joven|Jeunes|ヤング|Jauniešiem|Jongeren|Jovens|Mladí ľudia|Young People|เยาวชน|
 <!-- End Types -->
 
@@ -501,10 +501,12 @@ $spec::getLanguages();
 
 // this returns:
 [
+        'de' => 'Deutsch',
         'en' => 'English',
         'es' => 'Español',
         'fr' => 'Français',
         'ja' => '日本語',
+        'lv' => 'Latviešu',
         'nl' => 'Nederlands',
         'pt' => 'Português',
         'sk' => 'Slovenčina',
@@ -523,26 +525,30 @@ $spec::getAllTypes();
 // this returns (truncated):
 {
   "11": {
+    "de": "Meditation des 11. Schrittes",
     "en": "11th Step Meditation",
     "es": "Meditación del Paso 11",
     "fr": "Méditation sur la 11e Étape",
     "ja": "ステップ11 黙想",
+    "lv": "11. soļa meditācija",
     "nl": "Stap 11 meditatie",
     "pt": "Meditação do 11º Passo",
     "sk": "Meditácia 11. kroku",
     "sv": "11th Stegs Meditation",
-    "th": "สมาธิขั้นที่ 11"
+    "th": "การทำสมาธิตามขั้นตอนที่ 11"
   },
   "12x12": {
+    "de": "Zwölf Schritte und zwölf Traditionen",
     "en": "12 Steps & 12 Traditions",
     "es": "12 Pasos y 12 Tradiciones",
     "fr": "12 Étapes et 12 Traditions",
     "ja": "12のステップと12の伝統",
+    "lv": "Divpadsmit soļi un divpadsmit tradīcijas",
     "nl": "12 Stappen en 12 Tradities",
     "pt": "12 Passos e 12 Tradições",
     "sk": "12 Krokov & 12 Tradícií",
     "sv": "12 Steg & 12 Traditioner",
-    "th": "12 ขั้นตอนและ 12 ธรรมเนียม"
+    "th": "ขั้นตอนทั้งสิบสองและธรรมเนียมทั้งสิบสอง"
   },
   ...
 };

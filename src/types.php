@@ -1214,7 +1214,7 @@ return (object) array(
      'ja' => 'クロストーク可能',
      'lv' => 'Atļauts komentēt citu dalībnieku teikto',
      'nl' => 'Cross-sharen toegestaan',
-     'pt' => 'Prtilhas Cruzadas Permitidas',
+     'pt' => 'Partilhas Cruzadas Permitidas',
      'sk' => 'Cross Talk povolený',
      'sv' => 'Kommentarer Tilltåtna',
      'th' => 'โต้ตอบได้',
