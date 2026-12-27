@@ -224,7 +224,7 @@ No HTML or other formatting should go in this field. It is plain text.
 
 #### `program`
 
-Program is an optional string indicating which recovery program the meeting belongs to. If omitted, the meeting is assumed to be an AA meeting (`aa`). It should be one of the following lowercase codes:
+Program is an optional string indicating which recovery program the meeting belongs to. It should be one of the following lowercase codes:
 
 |Code|Program|
 |---|---|
