@@ -28,6 +28,8 @@ The JSON file is expected to contain a simple array of meetings. [Here is an exa
 		"end_time": "19:30",
 		"location": "Alano Club",
 		"group": "The Serenity Group",
+		"group_id": "000123456",
+		"program": "aa",
 		"notes": "Ring buzzer. Meeting is on the 2nd floor.",
 		"updated": "2014-05-31 14:32:23",
 		"url": "https://district123.org/meetings/sunday-serenity",
@@ -210,11 +212,49 @@ Updated is an optional UTC timestamp in the format `YYYY-MM-DD HH:MM:SS` and ind
 
 Group is an optional string representing the name of the group providing the meeting. Groups can hold meetings in multiple locations. This is ignored by the Meeting Guide importer but is used by TSML UI.
 
+#### `group_id`
+
+Group ID is an optional string that identifies the group providing the meeting. When `program` is `aa`, this is expected to be the group's Fellowship Connection registration number with the General Service Office: nine digits, padded with leading zeros, for example `000123456`. It must be a string, not a number, so that the leading zeros are preserved. When using a Google Sheet, format this column as plain text for the same reason.
+
 #### `group_notes`
 
 Group Notes is an optional long text field. Line breaks are ok, but HTML will be stripped. This is ignored by the Meeting Guide importer but is used by TSML UI. When importing, the 12 Step Meeting List plugin will apply this value to all meetings that share the same group name.
 
 No HTML or other formatting should go in this field. It is plain text.
+
+#### `program`
+
+Program is an optional string indicating which recovery program the meeting belongs to. It should be one of the following lowercase codes:
+
+|Code|Program|
+|---|---|
+|`aa`|Alcoholics Anonymous|
+|`aca`|Adult Children of Alcoholics|
+|`al-anon`|Al-Anon|
+|`ca`|Cocaine Anonymous|
+|`cea-how`|Compulsive Eaters Anonymous-HOW|
+|`cma`|Crystal Meth Anonymous|
+|`coda`|Co-Dependents Anonymous|
+|`da`|Debtors Anonymous|
+|`daa`|Drug Addicts Anonymous|
+|`eda`|Eating Disorders Anonymous|
+|`ga`|Gamblers Anonymous|
+|`ha`|Heroin Anonymous|
+|`ma`|Marijuana Anonymous|
+|`na`|Narcotics Anonymous|
+|`oa`|Overeaters Anonymous|
+|`pal`|Parents of Addicted Loved Ones|
+|`rca`|Recovering Couples Anonymous|
+|`rd`|Recovery Dharma|
+|`rr`|Refuge Recovery|
+|`sa`|Sexaholics Anonymous|
+|`saa`|Sex Addicts Anonymous|
+|`sca`|Sexual Compulsives Anonymous|
+|`sg`|Support Groups|
+|`sia`|Survivors of Incest Anonymous|
+|`slaa`|Sex and Love Addicts Anonymous|
+|`ua`|Underearners Anonymous|
+|`va`|Violence Anonymous|
 
 #### `venmo`
 
