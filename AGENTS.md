@@ -1,4 +1,4 @@
 - Keep import scripts self-contained under `import-scripts/<name>/` so they can be shared with the repository.
 - Run `npm run build` after changing `src/`, since the compiled output in `lib/` is what gets published.
-- After editing anything in `data/`, or the language list in `src/Spec.php`, run `php Build.php` and then `npm run format`. This regenerates the README tables, `src/types.php`, `src/types.ts` and `src/languages.ts`, so don't edit those by hand.
+- After editing anything in `data/`, or the language list in `src/Spec.php`, run `php Build.php` and then `npm run format`. This regenerates the README table, `src/types.php`, `src/types.ts` and `src/languages.ts`, so don't edit those by hand.
 - Run `npm test`, `npm run lint` and `php tests/spec.php` before committing.

@@ -19,27 +19,16 @@ class Build
 {
     /**
      * The path to the json file containing spec data.
-     * @var array
+     * @var string
      */
-    private array $tables = [
-        [
-            'file' => './data/types.json',
-            'delimiterTop' => '<!-- Types -->',
-            'delimiterBottom' => '<!-- End Types -->',
-        ],
-        [
-            'file' => './data/proposed-new.json',
-            'delimiterTop' => '<!-- Proposed Types -->',
-            'delimiterBottom' => '<!-- End Proposed Types -->',
+    private string $specFile = './data/types.json';
 
-        ],
-        [
-            'file' => './data/proposed-change.json',
-            'delimiterTop' => '<!-- Proposed Changed Types -->',
-            'delimiterBottom' => '<!-- End Proposed Changed Types -->',
-
-        ]
-    ];
+    /**
+     * Comments marking the start and end of the types table in the readme.
+     * @var string
+     */
+    private string $delimiterTop = '<!-- Types -->';
+    private string $delimiterBottom = '<!-- End Types -->';
 
     /**
      * The path to the readme.md that will be created.
@@ -55,16 +44,11 @@ class Build
 
     /**
      * Constructor.
-     *
-     * @param $specFile: Path to spec json file, relative to project root.
-     * @param $readmeFile: Path to readme file, relative to project root.
      */
     public function __construct()
     {
         $this->languages = Spec::getLanguages();
-        foreach ($this->tables as $table) {
-            $this->writeReadme($table);
-        }
+        $this->writeReadme();
         $this->writeTypeScript();
         $this->writePHPObject();
     }
@@ -74,13 +58,13 @@ class Build
      *
      * @return string Markdown for table
      */
-    private function createTable($table): string
+    private function createTable(): string
     {
         return implode(PHP_EOL, [
-            $table['delimiterTop'],
+            $this->delimiterTop,
             $this->createTableHeader(),
-            $this->createTableRows($table['file']),
-            $table['delimiterBottom'],
+            $this->createTableRows(),
+            $this->delimiterBottom,
         ]);
     }
 
@@ -118,13 +102,13 @@ class Build
      *
      * @return string
      */
-    private function createTableRows($specFile): string
+    private function createTableRows(): string
     {
         // Init empty array
         $specRows = [];
 
         // Get spec data & language codes
-        $specJson = json_decode(file_get_contents($specFile), true);
+        $specJson = json_decode(file_get_contents($this->specFile), true);
         $languages = array_keys($this->languages);
 
         // Loop through types from spec
@@ -148,20 +132,18 @@ class Build
     /**
      * Get the contents of the readme, replace the types table, and re-write.
      *
-     * @param string $tableContent The markdown to write to the file
-     *
      * @return void
      */
-    private function writeReadme(array $table): void
+    private function writeReadme(): void
     {
         // Get the current readme contents
         $readmeContents = file_get_contents($this->readmeFile);
 
         // Get the new table content
-        $tableContent = $this->createTable($table);
+        $tableContent = $this->createTable();
 
         // Replace existing table
-        $result = preg_replace('#(' . preg_quote($table['delimiterTop']) . ')(.*)(' . preg_quote($table['delimiterBottom']) . ')#siU', $tableContent, $readmeContents);
+        $result = preg_replace('#(' . preg_quote($this->delimiterTop) . ')(.*)(' . preg_quote($this->delimiterBottom) . ')#siU', $tableContent, $readmeContents);
 
         // Write new file
         $readmeHandle = fopen($this->readmeFile, "w") or die("Unable to open file!");
@@ -177,14 +159,14 @@ class Build
     private function writeTypeScript(): void
     {
         file_put_contents('./src/languages.ts', 'export const languages = ' . json_encode(array_keys($this->languages)) . ' as const;');
-        $json = file_get_contents('./data/types.json');
+        $json = file_get_contents($this->specFile);
         file_put_contents('./src/types.ts', 'export const types = ' . $json . ';');
     }
 
     private function writePHPObject(): void
     {
         // Fetch the JSON file
-        $jsonData = file_get_contents('./data/types.json');
+        $jsonData = file_get_contents($this->specFile);
         if ($jsonData === false) {
             die("Error fetching JSON file.");
         }
